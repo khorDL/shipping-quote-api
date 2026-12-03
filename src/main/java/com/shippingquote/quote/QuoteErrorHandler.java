@@ -16,4 +16,10 @@ public class QuoteErrorHandler {
     public Map<String, String> invalidQuote(InvalidQuoteException exception) {
         return Map.of("message", exception.getMessage());
     }
+
+    @ExceptionHandler(QuoteNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> quoteNotFound(QuoteNotFoundException exception) {
+        return Map.of("message", exception.getMessage());
+    }
 }
